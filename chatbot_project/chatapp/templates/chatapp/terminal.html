@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Terminal Chat</title>
+  <style>
+    body { font-family: monospace; background: #111; color: #eee; padding: 1rem; }
+    #terminal { max-width: 800px; margin: 0 auto; }
+    .line { margin: 0.25rem 0; }
+    .user { color: #8be9fd; }
+    .bot { color: #f1fa8c; }
+    input { width: 100%; font-family: monospace; padding: 8px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div id="terminal">
+    <div id="content"></div>
+    <input id="input" placeholder="Type something and press Enter" autofocus />
+  </div>
+
+  <script>
+    const content = document.getElementById('content');
+    const input = document.getElementById('input');
+
+    function appendLine(text, cls) {
+      const el = document.createElement('div');
+      el.className = 'line ' + cls;
+      el.textContent = text;
+      content.appendChild(el);
+      window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    async function sendMessage(text) {
+      appendLine('> ' + text, 'user');
+      input.value = '';
+      try {
+        const resp = await fetch('/chat/api/chat/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await resp.json();
+        appendLine(data.message, 'bot');
+      } catch (e) {
+        appendLine('[Error contacting server]', 'bot');
+      }
+    }
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && input.value.trim()) {
+        sendMessage(input.value.trim());
+      }
+    });
+  </script>
+</body>
+</html>
