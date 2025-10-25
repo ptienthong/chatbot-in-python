@@ -9,7 +9,7 @@ from .chatbot_service import bot
 def terminal(request):
     return render(request, 'chatapp/terminal.html')
 
-@csrf_exempt  # for quick dev; prefer CSRF tokens in production
+@csrf_exempt
 @require_POST
 def get_bot_response(request):
     try:

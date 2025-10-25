@@ -31,6 +31,12 @@ cd ~/chatbot-in-python
 source venv/bin/activate
 ```
 
+Train the bot (optional)
+```
+cd ~/chatbot-in-python/chatbot_project
+python manage.py train_bot
+```
+
 Run ther server
 ```
 cd ~/chatbot-in-python/chatbot_project

@@ -8,15 +8,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    
-    # your app:
+
     'chatapp',
 ]
 
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],  # Add custom dirs here if needed
+        'DIRS': [],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -34,8 +33,7 @@ ROOT_URLCONF = 'chatbot_project.urls'
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# ChatterBot doesn't require a special Django app, but you can configure
-# where the chatterbot DB is stored. For example, use sqlite for dev:
+# Location where chatbot DB is stored
 CHATTERBOT_DATABASE_URI = os.environ.get('CHATTERBOT_DATABASE_URI', 'sqlite:///chatterbot.db')
 
 STATIC_URL = '/static/'
